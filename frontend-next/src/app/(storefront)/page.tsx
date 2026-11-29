@@ -7,6 +7,8 @@ import { getBlogListApi } from "@/modules/blog/api/blog.api";
 import { getHomeFaqsApi } from "@/modules/faq/api/faq.api";
 import { HOME_BLOG_QUERY } from "@/modules/blog/constants";
 import { aboutKeys, blogKeys, categoryKeys, faqKeys, homeContentKeys, productKeys } from "@/shared/query-keys";
+import { getStoreInfo } from "@/modules/settings/server";
+import { JsonLd, organizationSchema } from "@/lib/structured-data";
 import HomeContent from "./HomeContent";
 
 // Server-rendered so the homepage's real content (featured products,
@@ -45,8 +47,11 @@ export default async function LandingPage() {
     }),
   ]);
 
+  const store = await getStoreInfo();
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <JsonLd data={organizationSchema(store)} />
       <HomeContent />
     </HydrationBoundary>
   );
