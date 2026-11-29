@@ -4,6 +4,7 @@ import { getOptimizedImageUrl } from "@/lib/cloudinary";
 import { getProductBySlugForUserApi, getRelatedProductsApi } from "@/modules/products/api/storefront-product.api";
 import { getStoreInfo } from "@/modules/settings/server";
 import { productKeys } from "@/shared/query-keys";
+import { JsonLd, productSchema } from "@/lib/structured-data";
 import ProductDetailContent from "./ProductDetailContent";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -56,8 +57,23 @@ export default async function ProductDetailsPage({ params }: Params) {
     });
   }
 
+  const store = await getStoreInfo();
+  const schema = product
+    ? productSchema({
+        id: product.id,
+        name: product.name,
+        slug: product.slug,
+        description: product.shortDescription || product.description,
+        categoryName: product.category.name,
+        images: product.images.map((image) => image.url),
+        variants: product.variants,
+        storeName: store.storeName,
+      })
+    : null;
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      {schema && <JsonLd data={schema} />}
       <ProductDetailContent slug={slug} />
     </HydrationBoundary>
   );
