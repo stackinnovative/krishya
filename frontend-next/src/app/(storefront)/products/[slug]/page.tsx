@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { getOptimizedImageUrl } from "@/lib/cloudinary";
-import { getProductBySlugForUserApi, getRelatedProductsApi } from "@/modules/products/api/storefront-product.api";
+import { getProductBySlugForUserApi } from "@/modules/products/api/storefront-product.api";
 import { getStoreInfo } from "@/modules/settings/server";
 import { productKeys } from "@/shared/query-keys";
 import { breadcrumbSchema, JsonLd, productSchema } from "@/lib/structured-data";
@@ -35,29 +35,25 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-// Server-rendered (product details + related products) so a crawler sees
-// the real product name/price/description/image in the initial HTML, at a
-// readable /products/<slug> URL.
+// Server-rendered (product details) so a crawler sees the real product
+// name/price/description/image in the initial HTML, at a readable /products/<slug> URL.
+// Related products load in the browser after the page appears - they sit below the fold,
+// so waiting for them here would only delay the first paint.
 export default async function ProductDetailsPage({ params }: Params) {
   const { slug } = await params;
   const queryClient = new QueryClient();
 
-  const product = await queryClient
-    .fetchQuery({
-      queryKey: [...productKeys.userDetails, "slug", slug],
-      queryFn: () => getProductBySlugForUserApi(slug),
-    })
-    .then((r) => r.data)
-    .catch(() => null);
+  const [product, store] = await Promise.all([
+    queryClient
+      .fetchQuery({
+        queryKey: [...productKeys.userDetails, "slug", slug],
+        queryFn: () => getProductBySlugForUserApi(slug),
+      })
+      .then((r) => r.data)
+      .catch(() => null),
+    getStoreInfo(),
+  ]);
 
-  if (product) {
-    await queryClient.prefetchQuery({
-      queryKey: [...productKeys.related, product.category.id, product.id],
-      queryFn: () => getRelatedProductsApi(product.category.id, product.id),
-    });
-  }
-
-  const store = await getStoreInfo();
   const schema = product
     ? productSchema({
         id: product.id,
