@@ -146,7 +146,7 @@ export default function CartPage() {
           </div>
 
           {/* Desktop: sticky summary card. Phone: compact summary docked above the tab bar. */}
-          <aside className="sticky bottom-[calc(76px+env(safe-area-inset-bottom))] z-[5] flex w-full flex-col gap-2 rounded-2xl border border-ka-sand bg-ka-cream p-2 shadow-[0_-16px_36px_-20px_rgba(31,77,58,.45)] ka:bottom-auto ka:top-[108px] ka:w-auto ka:max-w-[420px] ka:flex-[1_1_320px] ka:gap-3 ka:bg-white ka:p-7 ka:shadow-[0_20px_40px_-32px_rgba(31,77,58,.35)]">
+          <aside className="sticky bottom-[calc(84px+env(safe-area-inset-bottom))] z-[5] flex w-full flex-col gap-2 rounded-2xl border border-ka-sand bg-ka-cream p-2 shadow-[0_-16px_36px_-20px_rgba(31,77,58,.45)] ka:bottom-auto ka:top-[108px] ka:w-auto ka:max-w-[420px] ka:flex-[1_1_320px] ka:gap-3 ka:bg-white ka:p-7 ka:shadow-[0_20px_40px_-32px_rgba(31,77,58,.35)]">
             <div className="flex flex-col gap-[3px] rounded-xl bg-white px-3.5 pb-2 pt-2.5 ka:gap-3 ka:p-0">
               <span className="mb-1 font-display text-[19px] font-semibold leading-[1.1] text-ka-green ka:mb-0 ka:text-[26px]">Order Summary</span>
               <div className="flex justify-between gap-3 text-[13px] leading-[1.4] text-ka-muted ka:text-[15px] ka:text-ka-body">
