@@ -9,6 +9,7 @@ import type { UserProductListItem } from "@/modules/products/types/storefront-pr
 import type { TestimonialView } from "@/modules/home-content/types/home-content.type";
 import { CONTAINER, Eyebrow, LeafDivider, SECTION_TITLE, SectionDecor, Wave } from "@/modules/storefront-shell/components/decor";
 import { ArrowRightIcon, FlaskIcon, LeafIcon, SproutIcon, TruckIcon, UruliIcon } from "@/modules/storefront-shell/components/icons";
+import { Reveal, type RevealDirection } from "@/shared/ui/Reveal";
 import ArticleCard, { ArticleRow } from "../ArticleCard";
 import FaqAccordion from "../FaqAccordion";
 import TestimonialCarousel from "./TestimonialCarousel";
@@ -19,6 +20,9 @@ import { NeedCircle, type HealthNeed } from "./HomeHero";
 const MINT = "#E8F0E4";
 const CREAM = "#FAF6EE";
 const SAND = "#EFE6D8";
+
+/** Alternate sides down a row or list, so neighbouring pieces come from opposite directions. */
+const sideFor = (index: number): RevealDirection => (index % 2 === 0 ? "left" : "right");
 
 /** Underlined text link with an arrow ("View all products", "Read Our Story", ...). */
 export function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -39,17 +43,19 @@ export function HealthNeedsSection({ needs }: { needs: HealthNeed[] }) {
       <section id="home-health-needs" className="relative isolate scroll-mt-24 overflow-clip bg-ka-mint py-[clamp(56px,7vw,112px)]">
         <SectionDecor variant="b" />
         <div className={CONTAINER}>
-          <div className="mb-[clamp(32px,4vw,56px)] flex flex-col items-center gap-3.5 text-center">
+          <Reveal direction="up" className="mb-[clamp(32px,4vw,56px)] flex flex-col items-center gap-3.5 text-center">
             <LeafDivider />
             <h2 className={SECTION_TITLE}>Shop by Health Need</h2>
             <p className="m-0 max-w-[520px] text-base leading-[1.6] text-ka-body">Find preparations traditionally used for your everyday wellbeing.</p>
-          </div>
+          </Reveal>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(44%,170px),1fr))] gap-[clamp(12px,1.8vw,24px)]">
-            {needs.map((c) => (
-              <Link key={c.id} href={`/shop/${c.slug}`} className="flex flex-col items-center gap-3 text-center transition-transform hover:-translate-y-[3px]">
-                <NeedCircle need={c} className="mb-1.5 aspect-square w-[min(100%,148px)]" iconSize={48} />
-                <span className="font-display text-[clamp(19px,1.6vw,22px)] font-semibold leading-[1.15] text-ka-green">{c.name}</span>
-              </Link>
+            {needs.map((c, i) => (
+              <Reveal key={c.id} direction={sideFor(i)} delay={(i % 4) * 90}>
+                <Link href={`/shop/${c.slug}`} className="flex flex-col items-center gap-3 text-center transition-transform hover:-translate-y-[3px]">
+                  <NeedCircle need={c} className="mb-1.5 aspect-square w-[min(100%,148px)]" iconSize={48} />
+                  <span className="font-display text-[clamp(19px,1.6vw,22px)] font-semibold leading-[1.15] text-ka-green">{c.name}</span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -86,17 +92,19 @@ export function PromoBanner({ banner, alt }: { banner?: { image?: { url?: string
   return (
     <section aria-label="Current offer" className="relative pb-[clamp(40px,5vw,72px)]">
       <div className={CONTAINER}>
-        {!link ? (
-          photo
-        ) : link.startsWith("/") ? (
-          <Link href={link} className={linkClass}>
-            {photo}
-          </Link>
-        ) : (
-          <a href={link} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            {photo}
-          </a>
-        )}
+        <Reveal direction="up">
+          {!link ? (
+            photo
+          ) : link.startsWith("/") ? (
+            <Link href={link} className={linkClass}>
+              {photo}
+            </Link>
+          ) : (
+            <a href={link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              {photo}
+            </a>
+          )}
+        </Reveal>
       </div>
     </section>
   );
@@ -123,16 +131,18 @@ export function ProductShelf({
     <section className={`relative isolate overflow-clip pb-[clamp(28px,7vw,112px)] ${topPadding ? "pt-[clamp(28px,7vw,112px)]" : ""}`}>
       <SectionDecor variant={decor} />
       <div className={CONTAINER}>
-        <div className="mb-[clamp(18px,3.6vw,48px)] flex flex-wrap items-end justify-between gap-4">
+        <Reveal direction="left" className="mb-[clamp(18px,3.6vw,48px)] flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-3">
             <Eyebrow>{eyebrow}</Eyebrow>
             <h2 className={SECTION_TITLE}>{title}</h2>
           </div>
           <ArrowLink href="/products">{linkLabel}</ArrowLink>
-        </div>
+        </Reveal>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(44%,250px),1fr))] gap-[clamp(12px,2vw,28px)]">
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
+          {products.map((p, i) => (
+            <Reveal key={p.id} direction={sideFor(i)} delay={(i % 4) * 90}>
+              <ProductCard product={p} />
+            </Reveal>
           ))}
         </div>
       </div>
@@ -153,10 +163,10 @@ export function HeritageSection({ teaser, stat }: { teaser: AboutTeaser; stat: A
       <section className="relative isolate overflow-clip bg-ka-sand py-[clamp(56px,7vw,112px)]">
         <SectionDecor variant="d" />
         <div className={`${CONTAINER} grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-[clamp(32px,6vw,96px)]`}>
-          <div className="relative aspect-[5/6] overflow-hidden rounded-xl bg-[#E4EADB]">
+          <Reveal direction="left" className="relative aspect-[5/6] overflow-hidden rounded-xl bg-[#E4EADB]">
             <Image src={photo} alt={teaser.title} fill sizes="(max-width: 960px) 100vw, 50vw" className="object-cover" />
-          </div>
-          <div className="flex min-w-0 flex-col gap-[22px]">
+          </Reveal>
+          <Reveal direction="right" delay={150} className="flex min-w-0 flex-col gap-[22px]">
             {teaser.eyebrow && <Eyebrow>{teaser.eyebrow}</Eyebrow>}
             <h2 className={`${SECTION_TITLE} text-balance break-words`}>{teaser.title}</h2>
             <p className="m-0 whitespace-pre-line text-pretty break-words text-base leading-[1.75] text-ka-body">{teaser.summary}</p>
@@ -167,7 +177,7 @@ export function HeritageSection({ teaser, stat }: { teaser: AboutTeaser; stat: A
               </div>
             )}
             <ArrowLink href="/about">{teaser.linkLabel}</ArrowLink>
-          </div>
+          </Reveal>
         </div>
       </section>
       <Wave from={SAND} to={MINT} shape="b" />
@@ -188,17 +198,19 @@ export function ProcessSection() {
       <section className="relative isolate overflow-clip bg-ka-mint py-[clamp(56px,7vw,112px)]">
         <SectionDecor variant="a" />
         <div className={CONTAINER}>
-          <div className="mb-[clamp(36px,4.4vw,64px)] flex flex-col items-center gap-3.5 text-center">
+          <Reveal direction="up" className="mb-[clamp(36px,4.4vw,64px)] flex flex-col items-center gap-3.5 text-center">
             <LeafDivider />
             <h2 className={SECTION_TITLE}>How It&apos;s Made</h2>
-          </div>
+          </Reveal>
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-[clamp(28px,3vw,40px)] p-0">
             {PROCESS_STEPS.map((s, i) => (
-              <li key={s.title} className="flex flex-col items-center gap-3.5 text-center">
-                <span className="grid h-[76px] w-[76px] place-items-center rounded-full border border-ka-sage bg-ka-cream text-ka-green">{s.icon}</span>
-                <span className="text-xs font-bold tracking-[.2em] text-ka-gold-text">STEP 0{i + 1}</span>
-                <span className="font-display text-[25px] font-semibold text-ka-green">{s.title}</span>
-                <span className="max-w-[260px] text-[14.5px] leading-[1.6] text-ka-body">{s.body}</span>
+              <li key={s.title}>
+                <Reveal direction={sideFor(i)} delay={i * 120} className="flex flex-col items-center gap-3.5 text-center">
+                  <span className="grid h-[76px] w-[76px] place-items-center rounded-full border border-ka-sage bg-ka-cream text-ka-green">{s.icon}</span>
+                  <span className="text-xs font-bold tracking-[.2em] text-ka-gold-text">STEP 0{i + 1}</span>
+                  <span className="font-display text-[25px] font-semibold text-ka-green">{s.title}</span>
+                  <span className="max-w-[260px] text-[14.5px] leading-[1.6] text-ka-body">{s.body}</span>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -215,11 +227,13 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
     <section className="relative isolate overflow-clip py-[clamp(56px,7vw,112px)]">
       <SectionDecor variant="b" />
       <div className={CONTAINER}>
-        <div className="mb-[clamp(32px,4vw,56px)] flex flex-col items-center gap-3.5 text-center">
+        <Reveal direction="up" className="mb-[clamp(32px,4vw,56px)] flex flex-col items-center gap-3.5 text-center">
           <Eyebrow centered>Kind words</Eyebrow>
           <h2 className={SECTION_TITLE}>From our customers</h2>
-        </div>
-        <TestimonialCarousel testimonials={testimonials} />
+        </Reveal>
+        <Reveal direction="up" delay={150}>
+          <TestimonialCarousel testimonials={testimonials} />
+        </Reveal>
       </div>
     </section>
   );
@@ -232,13 +246,13 @@ export function JournalPreview({ articles }: { articles: BlogListItem[] }) {
     <section className="relative isolate overflow-clip pb-[clamp(56px,7vw,112px)]">
       <SectionDecor variant="c" />
       <div className={CONTAINER}>
-        <div className="mb-[clamp(28px,3.6vw,48px)] flex flex-wrap items-end justify-between gap-4 border-t border-ka-gold/40 pt-[clamp(48px,6vw,96px)]">
+        <Reveal direction="left" className="mb-[clamp(28px,3.6vw,48px)] flex flex-wrap items-end justify-between gap-4 border-t border-ka-gold/40 pt-[clamp(48px,6vw,96px)]">
           <div className="flex flex-col gap-3">
             <Eyebrow>Journal</Eyebrow>
             <h2 className={SECTION_TITLE}>From Our Blog</h2>
           </div>
           <ArrowLink href="/blog">Read all articles</ArrowLink>
-        </div>
+        </Reveal>
         {articles.length === 1 ? (
           <ArticleRow article={articles[0]!} />
         ) : (
@@ -278,13 +292,13 @@ export function FaqPreview({ faqs }: { faqs: FaqAccordionItem[] }) {
       <section className="relative isolate overflow-clip bg-ka-mint py-[clamp(56px,7vw,112px)]">
         <SectionDecor variant="d" />
         <div className="mx-auto max-w-[860px] px-[clamp(20px,4vw,56px)]">
-          <div className="mb-[clamp(28px,3.6vw,48px)] flex flex-col items-center gap-3.5 text-center">
+          <Reveal direction="up" className="mb-[clamp(28px,3.6vw,48px)] flex flex-col items-center gap-3.5 text-center">
             <LeafDivider />
             <h2 className={SECTION_TITLE}>Frequently asked questions</h2>
-          </div>
-          <div className="border-t border-ka-green/[.18]">
+          </Reveal>
+          <Reveal direction="up" delay={150} className="border-t border-ka-green/[.18]">
             <FaqAccordion items={faqs} defaultOpenId={faqs[0]?.id ?? null} />
-          </div>
+          </Reveal>
           <div className="mt-9 flex justify-center">
             <Link
               href="/faq"
