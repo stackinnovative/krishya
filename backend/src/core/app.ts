@@ -5,6 +5,9 @@ import { env } from "../config/env.js";
 
 const app = express();
 
+// Hide the framework name so attackers can't pick Express-specific attacks from the response headers.
+app.disable("x-powered-by");
+
 // Every request reaches Express through proxies (Render's load balancer, and
 // the Next.js /api/proxy rewrite), so without this req.ip is the proxy's IP
 // for every visitor and the per-IP rate limiters throttle the whole store as
