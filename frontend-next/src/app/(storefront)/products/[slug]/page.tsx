@@ -4,7 +4,7 @@ import { getOptimizedImageUrl } from "@/lib/cloudinary";
 import { getProductBySlugForUserApi, getRelatedProductsApi } from "@/modules/products/api/storefront-product.api";
 import { getStoreInfo } from "@/modules/settings/server";
 import { productKeys } from "@/shared/query-keys";
-import { JsonLd, productSchema } from "@/lib/structured-data";
+import { breadcrumbSchema, JsonLd, productSchema } from "@/lib/structured-data";
 import ProductDetailContent from "./ProductDetailContent";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -74,6 +74,16 @@ export default async function ProductDetailsPage({ params }: Params) {
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       {schema && <JsonLd data={schema} />}
+      {product && (
+        <JsonLd
+          data={breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Shop", path: "/products" },
+            { name: product.category.name, path: `/shop/${product.category.slug}` },
+            { name: product.name, path: `/products/${product.slug}` },
+          ])}
+        />
+      )}
       <ProductDetailContent slug={slug} />
     </HydrationBoundary>
   );
