@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { getAllProductsForUserApi, getFeaturedProductsApi, getProductByIdForUserApi } from "@/modules/products/api/storefront-product.api";
 import { getBannerUserApi, getHeroUserApi, getTestimonialUserApi } from "@/modules/home-content/api/home-content.api";
@@ -10,6 +11,9 @@ import { aboutKeys, blogKeys, categoryKeys, faqKeys, homeContentKeys, productKey
 import { getStoreInfo } from "@/modules/settings/server";
 import { JsonLd, organizationSchema } from "@/lib/structured-data";
 import HomeContent from "./HomeContent";
+
+/** Only the canonical URL here - the title and description come from the root layout. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Server-rendered so the homepage's real content (featured products,
 // categories, promo copy) is present in the initial HTML for search engines
