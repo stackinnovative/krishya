@@ -5,6 +5,7 @@ import FaqGroups from "@/modules/storefront-content/components/FaqGroups";
 import { getStoreInfo } from "@/modules/settings/server";
 import { getFaqGroups } from "@/modules/faq/server";
 import { fillFaqAnswer } from "@/modules/faq/constants";
+import { JsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { storeName } = await getStoreInfo();
@@ -34,7 +35,7 @@ export default async function FaqPage() {
         </div>
         {groups.length > 0 ? (
           <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+            <JsonLd data={structuredData} />
             <FaqGroups groups={groups} />
           </>
         ) : (
