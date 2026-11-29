@@ -112,7 +112,8 @@ export class OrderController implements IOrderController {
     try {
       const orderId = req.params.orderId;
       validateObjectId(orderId);
-      const orderStatus = await this._getOrderStatusUseCase.execute(orderId!);
+      const guestId = GuestIdSchema.parse(req.query.guestId as string);
+      const orderStatus = await this._getOrderStatusUseCase.execute(orderId!, guestId);
 
       res.status(HttpStatusCode.OK).json({
         success: true,
@@ -313,7 +314,8 @@ export class OrderController implements IOrderController {
       console.log("sync payment controller called");
       const orderId = req.params.orderId;
       validateObjectId(orderId);
-      const orderStatus = await this._syncPaymentUseCase.execute(orderId!);
+      const guestId = GuestIdSchema.parse(req.query.guestId as string);
+      const orderStatus = await this._syncPaymentUseCase.execute(orderId!, guestId);
 
       res.status(HttpStatusCode.OK).json({
         success: true,
