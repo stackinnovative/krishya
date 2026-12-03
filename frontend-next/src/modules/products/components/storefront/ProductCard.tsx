@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { getOptimizedImageUrl } from "@/lib/cloudinary";
+import FadeInImage from "@/shared/ui/FadeInImage";
+import LinkPending from "@/shared/ui/LinkPending";
 import { useQuickAddToCart } from "@/modules/cart/hooks/useCart";
 import { useToggleWishlist, useWishlistIds } from "@/modules/wishlist/hooks/useWishlist";
 import { BagIcon, HeartIcon, LeafIcon } from "@/modules/storefront-shell/components/icons";
@@ -21,11 +22,11 @@ export default function ProductCard({ product, subtitle = product.shortDescripti
   const adding = pendingProductId === product.id;
 
   return (
-    <div className="@container flex h-full flex-col rounded-3xl bg-white p-2.5 font-body text-ka-ink shadow-[0_18px_40px_-28px_rgba(31,77,58,.45)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_26px_50px_-28px_rgba(31,77,58,.55)]">
+    <div className="@container relative flex h-full cursor-pointer flex-col rounded-3xl bg-white p-2.5 font-body text-ka-ink shadow-[0_18px_40px_-28px_rgba(31,77,58,.45)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_26px_50px_-28px_rgba(31,77,58,.55)]">
       <div className="relative aspect-square overflow-hidden rounded-[18px] bg-ka-sand">
         <Link href={href} aria-label={product.name} className="absolute inset-0 block">
           {product.image ? (
-            <Image
+            <FadeInImage
               src={getOptimizedImageUrl(product.image, 600)}
               alt={product.name}
               fill
@@ -48,7 +49,7 @@ export default function ProductCard({ product, subtitle = product.shortDescripti
           disabled={toggling}
           aria-label={wished ? "Remove from wishlist" : "Save to wishlist"}
           aria-pressed={wished}
-          className={`absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-white shadow-[0_4px_12px_-6px_rgba(31,77,58,.5)] ${wished ? "text-ka-gold" : "text-ka-green"}`}
+          className={`absolute right-2 top-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-white shadow-[0_4px_12px_-6px_rgba(31,77,58,.5)] ${wished ? "text-ka-gold" : "text-ka-green"}`}
         >
           <HeartIcon size={17} strokeWidth={1.7} filled={wished} />
         </button>
@@ -56,8 +57,10 @@ export default function ProductCard({ product, subtitle = product.shortDescripti
 
       <div className="flex flex-1 flex-col gap-1.5 px-[clamp(4px,1.4cqw,8px)] pb-[clamp(4px,1.4cqw,8px)] pt-[clamp(12px,3.4cqw,16px)]">
         {product.type && <span className="text-[11px] font-semibold uppercase tracking-[.14em] text-ka-muted">{PRODUCT_TYPE_LABELS[product.type]}</span>}
-        <Link href={href} className="text-balance font-display text-[clamp(18px,4.8cqw,23px)] font-bold leading-[1.1] text-ka-green">
+        {/* This link is stretched over the whole card (after:), so tapping anywhere on the card opens the product. */}
+        <Link href={href} className="text-balance font-display text-[clamp(18px,4.8cqw,23px)] font-bold leading-[1.1] text-ka-green after:absolute after:inset-0 after:content-['']">
           {product.name}
+          <LinkPending />
         </Link>
         {subtitle && <span className="line-clamp-2 text-[clamp(12.5px,3.4cqw,13.5px)] leading-normal text-ka-grey">{subtitle}</span>}
         <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
@@ -74,7 +77,7 @@ export default function ProductCard({ product, subtitle = product.shortDescripti
             type="button"
             onClick={() => quickAdd(product.id, product.name)}
             disabled={adding}
-            className="grid h-11 w-11 shrink-0 place-items-center whitespace-nowrap rounded-full bg-ka-green text-ka-cream hover:bg-ka-green-dark disabled:opacity-60 @[16rem]:h-[clamp(38px,10cqw,44px)] @[16rem]:w-auto @[16rem]:px-[clamp(12px,3.4cqw,20px)] @[16rem]:text-[clamp(12px,3.2cqw,14px)] @[16rem]:font-semibold"
+            className="relative z-10 grid h-11 w-11 shrink-0 place-items-center whitespace-nowrap rounded-full bg-ka-green text-ka-cream hover:bg-ka-green-dark disabled:opacity-60 @[16rem]:h-[clamp(38px,10cqw,44px)] @[16rem]:w-auto @[16rem]:px-[clamp(12px,3.4cqw,20px)] @[16rem]:text-[clamp(12px,3.2cqw,14px)] @[16rem]:font-semibold"
           >
             <BagIcon size={19} strokeWidth={1.8} className="@[16rem]:hidden" />
             <span className="sr-only @[16rem]:not-sr-only">{adding ? "Adding…" : "Add to Cart"}</span>

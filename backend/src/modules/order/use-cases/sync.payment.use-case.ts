@@ -36,9 +36,12 @@ export class SyncPaymentUseCase implements ISyncPaymentUseCase {
         private readonly _productRepository: IProductRepository,
     ) { }
 
-    async execute(localOrderId: string): Promise<{ status: string }> {
+    async execute(localOrderId: string, guestId: string): Promise<{ status: string }> {
         const order = await this._orderRepository.findById(localOrderId);
-        if (!order) throw new Error("Order not found");
+        // Only the guest who placed the order can sync it.
+        if (!order || order.guestId !== guestId) {
+            throw new CustomError(ResponseMessages.ORDER_NOT_FOUND, HttpStatusCode.NOT_FOUND);
+        }
 
         if (order.orderStatus === "confirmed") {
             return { status: "confirmed" };

@@ -119,9 +119,9 @@ export class OrderRepository implements IOrderRepository {
     return OrderMapper.toDomain(document);
   }
 
-  async getOrderStatus(orderId: string): Promise<OrderStatus> {
-    const document = await OrderModel.findById(orderId).lean();
-    return document?.orderStatus ?? "created";
+  async getOrderStatus(orderId: string, guestId: string): Promise<OrderStatus | null> {
+    const document = await OrderModel.findOne({ _id: orderId, guestId }).lean();
+    return document?.orderStatus ?? null;
   }
 
   async findPendingOlderThan(date: Date): Promise<Order[]> {

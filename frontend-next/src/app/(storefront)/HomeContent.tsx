@@ -64,7 +64,8 @@ export default function HomeContent() {
   }
 
   return (
-    <div>
+    // overflow-x-clip stops the sliding pieces from causing a sideways scrollbar while they move in.
+    <div className="overflow-x-clip">
       <HomeHero storeName={store.storeName} heroes={heroes?.data ?? []} loading={heroesPending} needs={needs} defaultSpotlight={bestsellers[0] ?? newestItems[0]} />
       <HealthNeedsSection needs={needs} />
       <ProductShelf eyebrow="Most loved" title="Bestsellers" linkLabel="View all products" products={bestsellers.length ? bestsellers : newestItems.slice(0, 4)} decor="c" />
