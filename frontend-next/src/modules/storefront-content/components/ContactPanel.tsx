@@ -15,8 +15,11 @@ const EMPTY = { name: "", phone: "", email: "", message: "" };
  * pushes everywhere) instead of pretending to submit it somewhere.
  */
 export default function ContactPanel() {
-  const { email, phone, address, whatsapp, socialLinks } = useStoreContact();
+  const { email, phone, address, mapLink, whatsapp, socialLinks } = useStoreContact();
   const [form, setForm] = useState(EMPTY);
+  // The preview always shows the business address; the click target is the admin's Google Maps link, or a search for the address when none is set.
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+  const mapOpenUrl = mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   const [sent, setSent] = useState(false);
   const set = (key: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -124,18 +127,27 @@ export default function ContactPanel() {
             </div>
           )}
         </div>
-        <a
-          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="grid h-[200px] place-items-center rounded-xl border border-ka-sage bg-ka-mint text-center sm:h-[260px]"
-          style={{ backgroundImage: "repeating-linear-gradient(135deg,rgba(31,77,58,.045) 0 1px,transparent 1px 11px)" }}
-        >
-          <span className="flex flex-col items-center gap-2 text-ka-green">
-            <MapPinIcon size={28} strokeWidth={1.5} />
-            <span className="text-sm font-semibold">Open in Google Maps</span>
-          </span>
-        </a>
+        <div className="relative h-[200px] overflow-hidden rounded-xl border border-ka-sage bg-ka-mint sm:h-[260px]">
+          <iframe
+            src={mapEmbedUrl}
+            title="Store location on Google Maps"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full border-0"
+          />
+          <a
+            href={mapOpenUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open store location in Google Maps"
+            className="absolute inset-0 flex items-end justify-center p-3"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full bg-ka-cream px-4 py-2 text-sm font-semibold text-ka-green shadow-md hover:bg-white">
+              <MapPinIcon size={16} strokeWidth={1.8} />
+              Open in Google Maps
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   );
