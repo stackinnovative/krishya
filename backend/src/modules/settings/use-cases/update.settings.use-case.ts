@@ -33,6 +33,7 @@ export class UpdateSettingsUseCase implements IUpdateSettingsUseCase {
             email: dto.email,
             phone: dto.phone ?? "",
             address: dto.address ?? "",
+            mapLink: dto.mapLink ?? "",
             logo: dto.logo ?? null,
             deliveryCharge: dto.deliveryCharge,
             freeAbove: dto.freeAbove,

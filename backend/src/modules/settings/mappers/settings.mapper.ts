@@ -18,6 +18,7 @@ export class SettingsMapper {
             email: settingsModelData.email,
             phone: settingsModelData.phone ?? "",
             address: settingsModelData.address ?? "",
+            mapLink: settingsModelData.mapLink ?? "",
             logo: settingsModelData.logo
                 ? { url: settingsModelData.logo.url, publicId: settingsModelData.logo.publicId }
                 : null,
@@ -45,6 +46,7 @@ export class SettingsMapper {
             email: settingsEntity.email,
             phone: settingsEntity.phone,
             address: settingsEntity.address,
+            mapLink: settingsEntity.mapLink,
             logo: settingsEntity.logo,
             deliveryCharge: settingsEntity.deliveryCharge,
             freeAbove: settingsEntity.freeAbove,
@@ -63,6 +65,7 @@ export class SettingsMapper {
             email: settingsEntity.email,
             phone: settingsEntity.phone,
             address: settingsEntity.address,
+            mapLink: settingsEntity.mapLink,
             logo: settingsEntity.logo,
             deliveryCharge: settingsEntity.deliveryCharge,
             freeAbove: settingsEntity.freeAbove,

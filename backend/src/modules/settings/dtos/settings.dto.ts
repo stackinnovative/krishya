@@ -43,6 +43,13 @@ export const UpdateSettingsSchema = z.object({
     email: z.string().email("Enter a valid support email address"),
     phone: z.string().max(20, "Phone number looks too long").optional().default(""),
     address: z.string().max(300, "Address cannot exceed 300 characters").optional().default(""),
+    mapLink: z
+        .string()
+        .trim()
+        .max(500, "Map link is too long")
+        .refine((value) => value === "" || /^https:\/\//i.test(value), "Map link must start with https://")
+        .optional()
+        .default(""),
     logo: SettingsLogoSchema.nullable().optional().default(null),
     deliveryCharge: z.number().min(0, "Delivery charge cannot be negative"),
     freeAbove: z.number().min(0, "Free delivery threshold cannot be negative"),
