@@ -15,6 +15,8 @@ export type StoreInfo = {
   phone: string;
   /** Business address shown on the contact page; env value is only a fallback. */
   address: string;
+  /** Google Maps link the contact page's map opens on click; empty means fall back to a search for the address. */
+  mapLink: string;
   /** Uploaded admin logo; null means use the bundled brand mark. */
   logoUrl: string | null;
   deliveryCharge: number;
@@ -28,6 +30,7 @@ export const toStoreInfo = (settings: SettingsView | null | undefined): StoreInf
   email: settings?.email?.trim() || CONTACT_EMAIL,
   phone: settings?.phone?.trim() || CONTACT_PHONE,
   address: settings?.address?.trim() || STORE_ADDRESS,
+  mapLink: settings?.mapLink?.trim() || "",
   logoUrl: settings?.logo?.url || null,
   deliveryCharge: settings?.deliveryCharge ?? 0,
   freeAbove: settings?.freeAbove ?? 0,
