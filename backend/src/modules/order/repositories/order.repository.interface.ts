@@ -22,7 +22,7 @@ export interface IOrderRepository {
   ): Promise<Order | null>;
 
   findById(id: string, session?: ClientSession): Promise<Order | null>;
-  getOrderStatus(orderId: string): Promise<OrderStatus>;
+  getOrderStatus(orderId: string, guestId: string): Promise<OrderStatus | null>;
   findPendingOlderThan(date: Date): Promise<Order[]>;
   autoCancelOlderThan(orderIds: string[], session?: ClientSession): Promise<void>;
   confirmOrder(orderId: string, session?: ClientSession): Promise<void>;

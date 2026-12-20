@@ -228,7 +228,7 @@ function MobileHero({ slides, loading, needs, active, goTo }: { slides: Slide[];
             {slides.map((s, i) => {
               const on = i === active;
               return (
-                <div key={s.id} aria-hidden={!on} className={`flex flex-col gap-3.5 [grid-area:1/1] ${fade(on)} ${on ? "translate-y-0" : "translate-y-2"}`}>
+                <div key={s.id} aria-hidden={!on} className={`hero-slide flex flex-col gap-3.5 [grid-area:1/1] ${fade(on)} ${on ? "translate-y-0 hero-on" : "translate-y-2"}`}>
                   {s.eyebrow && (
                     <span className="flex min-w-0 items-center gap-2 text-[11px] font-bold uppercase tracking-[.2em] text-ka-green">
                       <span className="h-px w-[22px] flex-none bg-ka-gold" />
@@ -274,7 +274,7 @@ function MobileHero({ slides, loading, needs, active, goTo }: { slides: Slide[];
             ) : (
               slides.map((s, i) => (
                 <div key={s.id} className={`absolute inset-0 ${fade(i === active)}`}>
-                  <Image src={s.image} alt="" fill priority={i === 0} sizes="90vw" className="object-cover" />
+                  <Image src={s.image} alt="" fill priority={i === 0} sizes="90vw" className={`object-cover ${i === active ? "hero-zoom" : ""}`} />
                 </div>
               ))
             )}
@@ -369,7 +369,7 @@ function DesktopHero({ slides, loading, active, goTo }: { slides: Slide[]; loadi
                 {slides.map((s, i) => {
                   const on = i === active;
                   return (
-                    <div key={s.id} aria-hidden={!on} className={`flex min-w-0 flex-col items-start gap-[22px] [grid-area:1/1] ${fade(on)} ${on ? "translate-y-0" : "translate-y-3"}`}>
+                    <div key={s.id} aria-hidden={!on} className={`hero-slide flex min-w-0 flex-col items-start gap-[22px] [grid-area:1/1] ${fade(on)} ${on ? "translate-y-0 hero-on" : "translate-y-3"}`}>
                       {s.eyebrow && (
                         <span className="flex max-w-full items-center gap-3 text-xs font-bold uppercase tracking-[.2em] text-ka-green">
                           <span className="h-px w-9 flex-none bg-ka-gold" />
@@ -416,7 +416,7 @@ function DesktopHero({ slides, loading, active, goTo }: { slides: Slide[]; loadi
               ) : (
                 slides.map((s, i) => (
                   <div key={s.id} className={`absolute inset-0 ${fade(i === active)}`}>
-                    <Image src={s.image} alt="" fill priority={i === 0} sizes="45vw" className="object-cover" />
+                    <Image src={s.image} alt="" fill priority={i === 0} sizes="45vw" className={`object-cover ${i === active ? "hero-zoom" : ""}`} />
                   </div>
                 ))
               )}

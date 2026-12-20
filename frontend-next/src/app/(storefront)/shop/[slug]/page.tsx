@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { getActiveCategories } from "@/modules/categories/server";
 import { getStoreInfo } from "@/modules/settings/server";
+import { breadcrumbSchema, JsonLd } from "@/lib/structured-data";
 import ProductsPageContent from "../../products/ProductsPageContent";
 import { prefetchShopPage, toProductType } from "../../products/prefetch";
 
@@ -38,6 +39,13 @@ export default async function ShopCategoryPage({ params, searchParams }: Props) 
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Shop", path: "/products" },
+          { name: category.name, path: `/shop/${category.slug}` },
+        ])}
+      />
       <ProductsPageContent categorySlug={category.slug} />
     </HydrationBoundary>
   );

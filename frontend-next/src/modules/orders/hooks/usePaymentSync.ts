@@ -11,12 +11,12 @@ import { invalidateCartViews } from "@/modules/cart/hooks/useCart";
  * the paid-for items. Idempotent on the backend; a query (not a bare effect)
  * so Strict Mode's double mount doesn't fire it twice.
  */
-export const usePaymentSync = (orderId: string) => {
+export const usePaymentSync = (orderId: string, guestId: string) => {
   const queryClient = useQueryClient();
   const { isFetched } = useQuery({
-    queryKey: ["payment-sync", orderId],
-    queryFn: () => syncPaymentApi(orderId),
-    enabled: !!orderId,
+    queryKey: ["payment-sync", orderId, guestId],
+    queryFn: () => syncPaymentApi(orderId, guestId),
+    enabled: !!orderId && !!guestId,
     staleTime: Infinity,
     retry: false,
   });

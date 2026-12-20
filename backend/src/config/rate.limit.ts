@@ -1,8 +1,12 @@
 import rateLimit from "express-rate-limit";
 
+/** Fallbacks used when the env vars are missing or not numbers (matches .env.example). */
+const DEFAULT_REFRESH_WINDOW_MS = 60_000;
+const DEFAULT_REFRESH_MAX = 5;
+
 export const reteLimiter = rateLimit({
-  windowMs: Number(process.env.REFRESH_RATE_LIMIT_WINDOW),
-  max: Number(process.env.REFRESH_RATE_LIMIT_MAX),
+  windowMs: Number(process.env.REFRESH_RATE_LIMIT_WINDOW) || DEFAULT_REFRESH_WINDOW_MS,
+  max: Number(process.env.REFRESH_RATE_LIMIT_MAX) || DEFAULT_REFRESH_MAX,
   message: "Too many refresh attempts. Try again later.",
   standardHeaders: true,
   legacyHeaders: false,

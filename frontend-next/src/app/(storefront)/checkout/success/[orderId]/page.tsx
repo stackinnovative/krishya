@@ -35,7 +35,7 @@ function OrderSuccessContent({ params }: { params: Promise<{ orderId: string }> 
   const { orderId } = use(params);
   const searchParams = useSearchParams();
   const guestId = searchParams.get("guestId") ?? "";
-  usePaymentSync(orderId);
+  usePaymentSync(orderId, guestId);
 
   const { data, isLoading } = useQuery({
     queryKey: ["order-summary", orderId, guestId],

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { getAllProductsForUserApi, getFeaturedProductsApi, getProductByIdForUserApi } from "@/modules/products/api/storefront-product.api";
 import { getBannerUserApi, getHeroUserApi, getTestimonialUserApi } from "@/modules/home-content/api/home-content.api";
@@ -7,7 +8,12 @@ import { getBlogListApi } from "@/modules/blog/api/blog.api";
 import { getHomeFaqsApi } from "@/modules/faq/api/faq.api";
 import { HOME_BLOG_QUERY } from "@/modules/blog/constants";
 import { aboutKeys, blogKeys, categoryKeys, faqKeys, homeContentKeys, productKeys } from "@/shared/query-keys";
+import { getStoreInfo } from "@/modules/settings/server";
+import { JsonLd, organizationSchema } from "@/lib/structured-data";
 import HomeContent from "./HomeContent";
+
+/** Only the canonical URL here - the title and description come from the root layout. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Server-rendered so the homepage's real content (featured products,
 // categories, promo copy) is present in the initial HTML for search engines
@@ -45,8 +51,11 @@ export default async function LandingPage() {
     }),
   ]);
 
+  const store = await getStoreInfo();
+
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <JsonLd data={organizationSchema(store)} />
       <HomeContent />
     </HydrationBoundary>
   );

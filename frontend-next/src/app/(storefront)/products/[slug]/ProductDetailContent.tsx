@@ -16,6 +16,8 @@ import { useToggleWishlist, useWishlistIds } from "@/modules/wishlist/hooks/useW
 import ProductCard from "@/modules/products/components/storefront/ProductCard";
 import { useStoreContact } from "@/modules/storefront-shell/hooks/useStoreContact";
 import { SectionDecor, Wave } from "@/modules/storefront-shell/components/decor";
+import ProductDetailSkeleton from "@/modules/products/components/storefront/ProductDetailSkeleton";
+import FadeInImage from "@/shared/ui/FadeInImage";
 import { HeartIcon, LeafIcon, TruckIcon, WhatsAppIcon } from "@/modules/storefront-shell/components/icons";
 
 type TabKey = "desc" | "ing" | "use" | "store" | "delivery";
@@ -67,18 +69,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
 
   const { data: related } = useRelatedProducts(product?.category.id ?? "", product?.id);
 
-  if (isLoading) {
-    return (
-      <div className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-[clamp(28px,5vw,72px)] px-[clamp(20px,4vw,56px)] py-10">
-        <div className="aspect-square animate-pulse rounded-xl bg-ka-sand" />
-        <div className="flex flex-col gap-4">
-          <div className="h-4 w-40 animate-pulse rounded bg-ka-sand" />
-          <div className="h-12 w-3/4 animate-pulse rounded bg-ka-sand" />
-          <div className="h-24 animate-pulse rounded bg-ka-sand" />
-        </div>
-      </div>
-    );
-  }
+  if (isLoading) return <ProductDetailSkeleton />;
   if (!product) {
     return (
       <div className="mx-auto flex max-w-xl flex-col items-center gap-4 px-4 py-24 text-center">
@@ -147,7 +138,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
               style={{ backgroundImage: "repeating-linear-gradient(135deg,rgba(31,77,58,.045) 0 1px,transparent 1px 11px)" }}
             >
               {mainImage ? (
-                <Image src={getOptimizedImageUrl(mainImage.url, 1000)} alt={product.name} fill priority sizes="(max-width: 960px) 100vw, 50vw" className="object-cover" />
+                <FadeInImage src={getOptimizedImageUrl(mainImage.url, 1000)} alt={product.name} fill priority sizes="(max-width: 960px) 100vw, 50vw" className="object-cover" />
               ) : (
                 <span className="grid h-full place-items-center text-ka-green/25">
                   <LeafIcon size={96} strokeWidth={0.9} />
@@ -352,7 +343,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
       )}
 
       {/* Phone buy bar, docked just above the tab bar. */}
-      <div className="fixed inset-x-0 bottom-[calc(70px+env(safe-area-inset-bottom))] z-40 flex items-center gap-3 border-t border-ka-sand bg-white px-3.5 py-2.5 shadow-[0_-10px_24px_-18px_rgba(31,77,58,.5)] ka:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(80px+env(safe-area-inset-bottom))] z-40 flex items-center gap-3 border-t border-ka-sand bg-white px-3.5 py-2.5 shadow-[0_-10px_24px_-18px_rgba(31,77,58,.5)] ka:hidden">
         <span className="flex min-w-0 flex-col leading-[1.1]">
           <span className="font-display text-2xl font-bold text-ka-gold-deep">{price}</span>
           {activeVariant && (

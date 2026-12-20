@@ -8,6 +8,7 @@ import ArticleCard, { ArticleCover, articleMeta } from "@/modules/storefront-con
 import ArticleBody from "@/modules/storefront-content/components/ArticleBody";
 import { ArticleShare } from "@/modules/storefront-content/components/ArticleExtras";
 import { getBlogBySlug } from "@/modules/blog/server";
+import { articleSchema, JsonLd } from "@/lib/structured-data";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -40,6 +41,16 @@ export default async function ArticlePage({ params }: Params) {
 
   return (
     <>
+      <JsonLd
+        data={articleSchema({
+          title: article.seoTitle || article.title,
+          description: article.seoDescription || article.excerpt,
+          slug: article.slug,
+          imageUrl: article.coverImage?.url ?? null,
+          publishedAt: article.publishedAt,
+          storeName,
+        })}
+      />
       <article className="pb-[clamp(48px,6vw,88px)] pt-[clamp(36px,4.4vw,64px)]">
         <header className="mx-auto flex max-w-[780px] flex-col gap-4 px-[clamp(20px,4vw,56px)]">
           <Link href="/blog" className="self-start text-[13.5px] text-ka-muted hover:text-ka-green">

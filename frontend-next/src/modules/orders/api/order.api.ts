@@ -59,8 +59,8 @@ export const adminDownloadInvoiceApi = async (orderId: string): Promise<Blob> =>
   return response.data;
 };
 
-export const syncPaymentApi = async (orderId: string): Promise<SyncPaymentResponse> => {
-  const response = await api.post<SyncPaymentResponse>(`/orders/${orderId}/sync-payment`);
+export const syncPaymentApi = async (orderId: string, guestId: string): Promise<SyncPaymentResponse> => {
+  const response = await api.post<SyncPaymentResponse>(`/orders/${orderId}/sync-payment?guestId=${guestId}`);
   return response.data;
 };
 
