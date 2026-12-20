@@ -105,6 +105,7 @@ export default function SettingsPage() {
     else if (containsSpecialChars(d.storeName)) next.storeName = "Store name can only contain letters, numbers, and basic punctuation.";
     if (!d.email.trim()) next.email = "Support email is required.";
     else if (!EMAIL_RE.test(d.email.trim())) next.email = "Enter a valid email address.";
+    if (d.mapLink.trim() && !/^https:\/\//i.test(d.mapLink.trim())) next.mapLink = "Map link must start with https://";
     d.socialLinks.forEach((link, i) => {
       const urlError = validateSocialUrl(link.url);
       if (urlError) next[`socialLinks.${i}`] = urlError;
@@ -125,7 +126,7 @@ export default function SettingsPage() {
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       // Jump to the tab that holds the first problem.
-      setTab(validationErrors.storeName || validationErrors.email ? "company" : "social");
+      setTab(validationErrors.storeName || validationErrors.email || validationErrors.mapLink ? "company" : "social");
       toast.error("Fix the highlighted fields.");
       return;
     }
@@ -151,6 +152,7 @@ export default function SettingsPage() {
       email: draft.email,
       phone: draft.phone,
       address: draft.address,
+      mapLink: draft.mapLink.trim(),
       logo,
       deliveryCharge: draft.deliveryCharge,
       freeAbove: draft.freeAbove,
@@ -203,6 +205,19 @@ export default function SettingsPage() {
                       <FormField label="Phone / WhatsApp" type="tel" value={draft.phone} onChange={(v) => set("phone", v as string)} />
                       <FormField label="Business address" type="area" rows={3} value={draft.address} onChange={(v) => set("address", v as string)} />
                     </div>
+                  </AdminCard>
+
+                  <AdminCard padding="22px">
+                    <div className="mb-1 text-sm font-bold">Google Maps</div>
+                    <div className="mb-4 text-xs text-[#8a8a8e]">The contact page shows a map preview of the business address. Clicking it opens this link.</div>
+                    <FormField
+                      label="Google Maps link"
+                      type="url"
+                      placeholder="https://maps.app.goo.gl/..."
+                      value={draft.mapLink}
+                      onChange={(v) => set("mapLink", v as string)}
+                      error={errors.mapLink}
+                    />
                   </AdminCard>
                 </div>
 

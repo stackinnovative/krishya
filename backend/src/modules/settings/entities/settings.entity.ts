@@ -12,6 +12,7 @@ export const SETTINGS_DEFAULTS: Omit<SettingsProps, "id"> = {
     email: "hello@krishayayurveda.in",
     phone: "",
     address: "",
+    mapLink: "",
     logo: null,
     deliveryCharge: 60,
     freeAbove: 999,
@@ -102,6 +103,7 @@ export class Settings {
     public readonly email: string;
     public readonly phone: string;
     public readonly address: string;
+    public readonly mapLink: string;
     public readonly logo: SettingsLogo | null;
     public readonly deliveryCharge: number;
     public readonly freeAbove: number;
@@ -119,6 +121,16 @@ export class Settings {
 
         if (address.length > 300) {
             throw new Error("Address cannot exceed 300 characters");
+        }
+
+        const mapLink = props.mapLink?.trim() ?? "";
+
+        if (mapLink.length > 500) {
+            throw new Error("Map link is too long");
+        }
+
+        if (mapLink && !/^https:\/\//i.test(mapLink)) {
+            throw new Error("Map link must start with https://");
         }
 
         if (!storeName || storeName.length < 2 || storeName.length > 100) {
@@ -185,6 +197,7 @@ export class Settings {
         this.email = email;
         this.phone = phone;
         this.address = address;
+        this.mapLink = mapLink;
         this.logo = props.logo ?? null;
         this.deliveryCharge = props.deliveryCharge;
         this.freeAbove = props.freeAbove;

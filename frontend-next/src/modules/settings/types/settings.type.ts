@@ -25,6 +25,7 @@ export type SettingsView = {
   email: string;
   phone: string;
   address: string;
+  mapLink: string;
   logo: SettingsLogo | null;
   deliveryCharge: number;
   freeAbove: number;

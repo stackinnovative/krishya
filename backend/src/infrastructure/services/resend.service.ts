@@ -30,7 +30,7 @@ export class ResendEmailService implements IEmailService {
     const apiKey = process.env.RESEND_API_KEY;
     this.resend = apiKey ? new Resend(apiKey) : null;
     this.fromAddress = process.env.RESEND_FROM_EMAIL || `${SETTINGS_DEFAULTS.storeName} <onboarding@resend.dev>`;
-    this.adminEmail = process.env.ADMIN_EMAIL || "";
+    this.adminEmail = process.env.ADMIN_ALERT_EMAIL || "";
 
     if (!this.resend) {
       console.warn("RESEND_API_KEY not configured - order/status emails are disabled.");
@@ -145,7 +145,7 @@ export class ResendEmailService implements IEmailService {
 
   async sendAdminOrderNotification(data: AdminOrderNotificationEmailData): Promise<void> {
     if (!this.adminEmail) {
-      console.error("ADMIN_EMAIL is not configured; skipping admin order notification email.");
+      console.error("ADMIN_ALERT_EMAIL is not configured; skipping admin order notification email.");
       return;
     }
 
@@ -174,7 +174,7 @@ export class ResendEmailService implements IEmailService {
 
   async sendAdminOrderCancelled(data: AdminOrderCancelledEmailData): Promise<void> {
     if (!this.adminEmail) {
-      console.error("ADMIN_EMAIL is not configured; skipping admin order-cancelled email.");
+      console.error("ADMIN_ALERT_EMAIL is not configured; skipping admin order-cancelled email.");
       return;
     }
 
