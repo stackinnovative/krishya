@@ -20,10 +20,17 @@ export default function AdminListFilterRow({
   filters?: React.ReactNode;
   right?: React.ReactNode;
 }) {
+  // On phones the wrapper is `display: contents` so the filter pills become a direct child of the page
+  // and stick under the sticky search row (top-[60px] matches its height in AdminTopbar). The date
+  // range scrolls away normally. From `om` up it is a plain flex row again.
   return (
-    <div className={`mb-4 flex flex-col gap-3 om:flex-row om:items-end ${filters ? "om:justify-between" : "om:justify-end"}`}>
-      {filters && <div className="min-w-0">{filters}</div>}
-      {right && <div className="flex flex-none flex-wrap items-end gap-2">{right}</div>}
+    <div className={`contents om:mb-4 om:flex om:items-end om:gap-3 ${filters ? "om:justify-between" : "om:justify-end"}`}>
+      {filters && (
+        <div className="sticky top-[60px] z-30 -mx-4 bg-[#f1f1ef] px-4 py-2.5 shadow-[0_10px_16px_-16px_rgba(0,0,0,.35)] om:static om:mx-0 om:min-w-0 om:bg-transparent om:p-0 om:shadow-none">
+          {filters}
+        </div>
+      )}
+      {right && <div className="mb-3 flex flex-none flex-wrap items-end gap-2 om:mb-0">{right}</div>}
     </div>
   );
 }
