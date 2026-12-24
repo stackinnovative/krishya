@@ -31,7 +31,7 @@ export default function AdminBottomNav({ onMore, menuOpen }: { onMore: () => voi
   return (
     <nav
       aria-label="Admin navigation"
-      className="fixed inset-x-3 z-50 rounded-[24px] bg-[#1d1d1f] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.55)] om:hidden"
+      className="fixed inset-x-3 z-[58] rounded-[24px] bg-[#1d1d1f] p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.55)] om:hidden"
       style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
     >
       <div className="relative grid h-[58px]" style={{ gridTemplateColumns: `repeat(${SLOT_COUNT}, minmax(0, 1fr))` }}>
