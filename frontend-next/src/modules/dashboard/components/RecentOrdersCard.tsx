@@ -53,6 +53,23 @@ export default function RecentOrdersCard() {
           errorMessage="Recent orders couldn't load."
           emptyMessage="No orders yet."
           onRowClick={(o) => setOpenOrderId(o.id)}
+          renderMobileCard={(o) => {
+            const badge = ORDER_STATUS_BADGE[o.orderStatus];
+            return (
+              <div onClick={() => setOpenOrderId(o.id)} className="cursor-pointer rounded-2xl border border-[#f0f0ee] p-3.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-[13.5px] font-bold">{o.orderNumber}</div>
+                    <div className="truncate text-[12px] text-[#555]">{o.customerName}</div>
+                  </div>
+                  <span className="flex-none rounded-full px-2.5 py-1 text-[11.5px] font-semibold" style={{ background: badge.bg, color: badge.fg }}>
+                    {ORDER_STATUS_LABEL[o.orderStatus]}
+                  </span>
+                </div>
+                <div className="mt-2 text-right text-[15px] font-bold text-[#141414]">₹{o.totalAmount.toLocaleString("en-IN")}</div>
+              </div>
+            );
+          }}
         />
       </AdminErrorBoundary>
       {openOrderId && <OrderDetailModal orderId={openOrderId} onClose={() => setOpenOrderId(null)} />}
