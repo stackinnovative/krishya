@@ -134,3 +134,44 @@ button:disabled *,
 .animate-fade-up {
   animation: fade-up 0.2s ease;
 }
+
+/* Admin detail views: a bottom sheet on phones, a centred fade-in from the `om` breakpoint up. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.admin-sheet {
+  animation: sheet-up 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 60rem) {
+  .admin-sheet {
+    animation: fade-up 0.2s ease;
+  }
+}
+
+/* Status menus open with a short pop from the trigger edge. */
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.admin-menu-pop {
+  animation: menu-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sheet,
+  .admin-menu-pop,
+  .animate-fade-up {
+    animation: none;
+  }
+}

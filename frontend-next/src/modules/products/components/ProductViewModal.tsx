@@ -25,12 +25,13 @@ export default function ProductViewModal({
 
   return (
     <ModalPortal>
-      <div onClick={onBackdropClick} className="fixed inset-0 z-[200] flex items-center justify-center p-3" style={{ background: "rgba(20,20,20,.45)", backdropFilter: "blur(2px)" }}>
+      <div onClick={onBackdropClick} className="fixed inset-0 z-[200] flex items-end justify-center p-0 om:items-center om:p-3" style={{ background: "rgba(20,20,20,.45)", backdropFilter: "blur(2px)" }}>
       <div
         onClick={onPanelClick}
-        className="admin-modal-scroll animate-fade-up w-full max-h-[90vh] overflow-auto box-border"
-        style={{ background: "#fff", borderRadius: 22, maxWidth: 600, padding: 24 }}
+        className="admin-modal-scroll admin-sheet w-full max-h-[92dvh] overflow-auto box-border rounded-t-[26px] om:max-h-[90vh] om:rounded-[22px]"
+        style={{ background: "#fff", maxWidth: 600, padding: 24, paddingBottom: "calc(24px + env(safe-area-inset-bottom))" }}
       >
+        <div className="mx-auto -mt-1 mb-3 h-1 w-10 rounded-full bg-[#d9d9d5] om:hidden" />
         {isLoading || !p ? (
           <div className="py-10 text-center text-sm text-[#8a8a8e]">Loading…</div>
         ) : (

@@ -126,14 +126,14 @@ export default function OrderStatusDropdown({ orderId, status }: { orderId: stri
               boxShadow: "0 10px 30px rgba(20,20,20,.16)",
             }}
           >
-            <div className="flex-1 overflow-y-auto py-1">
+            <div className="admin-menu-pop flex-1 overflow-y-auto py-1" style={{ transformOrigin: rect.openUp ? "bottom" : "top" }}>
               {filteredOptions.map((opt, i) => (
                 <div
                   key={opt.value}
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setHighlighted(i)}
                   onClick={() => choose(opt)}
-                  className="cursor-pointer truncate px-3.5 py-2.5 text-[13px] font-medium"
+                  className="cursor-pointer truncate px-3.5 py-2.5 text-[13px] font-medium transition-colors duration-150"
                   style={{
                     background: i === highlighted ? "#141414" : "transparent",
                     color: i === highlighted ? "#fff" : opt.value === "cancelled" ? "#d6432f" : "#141414",
