@@ -42,12 +42,13 @@ export default function OrderDetailModal({ orderId, onClose }: { orderId: string
 
   return (
     <ModalPortal>
-    <div onClick={onBackdropClick} className="fixed inset-0 z-[100] flex items-center justify-center p-3" style={{ background: "rgba(20,20,20,.45)", backdropFilter: "blur(2px)" }}>
+    <div onClick={onBackdropClick} className="fixed inset-0 z-[100] flex items-end justify-center p-0 om:items-center om:p-3" style={{ background: "rgba(20,20,20,.45)", backdropFilter: "blur(2px)" }}>
       <div
         onClick={onPanelClick}
-        className="animate-fade-up flex w-full max-h-[90vh] flex-col box-border"
-        style={{ background: "#fff", borderRadius: 22, maxWidth: 560 }}
+        className="admin-sheet flex w-full max-h-[92dvh] flex-col box-border rounded-t-[26px] om:max-h-[90vh] om:rounded-[22px]"
+        style={{ background: "#fff", maxWidth: 560, paddingBottom: "env(safe-area-inset-bottom)" }}
       >
+        <div className="mx-auto mt-2.5 h-1 w-10 flex-none rounded-full bg-[#d9d9d5] om:hidden" />
         {isLoading || !o ? (
           <div className="py-10 text-center text-sm text-[#8a8a8e]">Loading…</div>
         ) : (
