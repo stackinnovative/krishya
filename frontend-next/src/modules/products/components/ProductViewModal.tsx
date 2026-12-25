@@ -28,7 +28,7 @@ export default function ProductViewModal({
       <div onClick={onBackdropClick} className="fixed inset-0 z-[200] flex items-center justify-center p-3" style={{ background: "rgba(20,20,20,.45)", backdropFilter: "blur(2px)" }}>
       <div
         onClick={onPanelClick}
-        className="animate-fade-up w-full max-h-[90vh] overflow-auto box-border"
+        className="admin-modal-scroll animate-fade-up w-full max-h-[90vh] overflow-auto box-border"
         style={{ background: "#fff", borderRadius: 22, maxWidth: 600, padding: 24 }}
       >
         {isLoading || !p ? (
