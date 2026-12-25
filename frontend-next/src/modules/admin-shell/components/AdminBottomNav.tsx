@@ -38,10 +38,11 @@ export default function AdminBottomNav({ onMore, menuOpen }: { onMore: () => voi
         {/* White pill that glides under the active tab, same look as the sidebar's active item. */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 rounded-[18px] bg-white shadow-[0_6px_16px_rgba(0,0,0,.3)] transition-[left,opacity] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-y-0 left-0 rounded-[18px] bg-white shadow-[0_6px_16px_rgba(0,0,0,.3)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] will-change-transform motion-reduce:transition-none"
           style={{
             width: `${100 / SLOT_COUNT}%`,
-            left: `${(Math.max(activeIndex, 0) * 100) / SLOT_COUNT}%`,
+            // translateX percentages are relative to the pill's own width, so this moves it exactly one slot per index.
+            transform: `translate3d(${Math.max(activeIndex, 0) * 100}%, 0, 0)`,
             opacity: activeIndex < 0 ? 0 : 1,
           }}
         />
@@ -55,10 +56,11 @@ export default function AdminBottomNav({ onMore, menuOpen }: { onMore: () => voi
               href={item.href}
               aria-current={active ? "page" : undefined}
               onClick={() => setTapped({ href: item.href, from: pathname })}
-              className="relative z-10 flex flex-col items-center justify-center gap-[3px] transition-transform duration-150 active:scale-90 motion-reduce:transition-none"
+              className="relative z-10 flex flex-col items-center justify-center gap-[3px] transition-[color,transform] duration-300 ease-out active:scale-90 motion-reduce:transition-none"
               style={{ color: active ? "#141414" : "#8d8d92" }}
             >
-              <Icon size={20} strokeWidth={active ? 2.1 : 1.7} />
+              {/* Stroke stays fixed so the icon never snaps weight while the pill glides. */}
+              <Icon size={20} strokeWidth={1.9} />
               <span className="text-[10.5px] font-semibold leading-none">{item.label}</span>
             </Link>
           );
@@ -68,10 +70,10 @@ export default function AdminBottomNav({ onMore, menuOpen }: { onMore: () => voi
           type="button"
           onClick={onMore}
           aria-expanded={menuOpen}
-          className="relative z-10 flex cursor-pointer flex-col items-center justify-center gap-[3px] transition-transform duration-150 active:scale-90 motion-reduce:transition-none"
+          className="relative z-10 flex cursor-pointer flex-col items-center justify-center gap-[3px] transition-[color,transform] duration-300 ease-out active:scale-90 motion-reduce:transition-none"
           style={{ color: menuOpen ? "#141414" : "#8d8d92" }}
         >
-          <Menu size={20} strokeWidth={menuOpen ? 2.1 : 1.7} />
+          <Menu size={20} strokeWidth={1.9} />
           <span className="text-[10.5px] font-semibold leading-none">More</span>
         </button>
       </div>
